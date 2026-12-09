@@ -76,6 +76,10 @@ int process_update( const char *filename, const char *md5,
     rv = 0;
 
     md5_string = compute_byte_stream_md5(payload, payload_size, result);
+    if(payload_size <=0)
+    {
+        debug_error("Create/Update - payload size is non-positive\n");
+    }
     if( (NULL != md5_string) && (0 < payload_size) ) {
         if( 0 == process_schedule_data(payload_size, payload) ) {
             FILE *fh = NULL;

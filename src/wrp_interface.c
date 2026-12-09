@@ -59,6 +59,17 @@ int process_wrp(const char *data_file, const char *md5_file,
         case WRP_MSG_TYPE__UPDATE:
         case WRP_MSG_TYPE__DELETE:
             debug_info("Received CRUD message, type = %d\n", msg-> msg_type);
+            /* DEBUG: payload exactly as decoded by libparodus/wrp-c */
+            {
+                size_t i, n = msg->u.crud.payload_size < 64 ? msg->u.crud.payload_size : 64;
+                char hex[64*2+1] = {0};
+                for (i = 0; i < n; i++) {
+                    sprintf(hex + i*2, "%02x", ((unsigned char *)msg->u.crud.payload)[i]);
+                }
+                debug_info("DEBUG crud payload=%p payload_size=%zu dest=%s first %zu bytes: %s\n",
+                        msg->u.crud.payload, msg->u.crud.payload_size,
+                        msg->u.crud.dest ? msg->u.crud.dest : "NULL", n, hex);
+            }
             process_crud(data_file, md5_file, service, endpoint, msg, response);
             break;
 

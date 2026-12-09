@@ -67,7 +67,8 @@ unsigned char * compute_byte_stream_md5(uint8_t *data, size_t size, unsigned cha
         sprintf((char *) &md5_string[cnt * 2], "%02x", md5_sig[cnt]);
     }
     md5_string[MD5_SIZE * 2] = 0;
-    debug_info("MD5 sig: %s\n", md5_string);    
+    debug_info("MD5 sig: %s\n", md5_string);
+    debug_info("payload size: %zu\n", size);
     
     return md5_string;
 }
